@@ -18,6 +18,10 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Report dependency advisories
+        run: |
+          npm audit --json > audit-report.json || true
+          node -e "const a=require('./audit-report.json'); for (const v of Object.values(a.vulnerabilities || {})) console.log(v.name + ': ' + v.severity + '; direct=' + v.isDirect + '; range=' + v.range + '; fix=' + JSON.stringify(v.fixAvailable) + '; via=' + v.via.map(x => typeof x === 'string' ? x : x.title).join('; '))"
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
