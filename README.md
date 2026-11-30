@@ -1,30 +1,52 @@
 # LegalMatter
 
-**Enterprise Legal Matter, Contract & Obligation Operations Platform**
+**Enterprise Legal Operations & Matter Management Platform**
 
-LegalMatter supports in-house legal departments, law firms, and compliance teams organizing matters, contracts, deadlines, approvals, obligations, external counsel, and legal spend.
+LegalMatter gives in-house legal teams and law firms a structured workspace for matter intake, contract operations, deadlines, approvals, external counsel coordination, and legal spend visibility.
 
-## Product modules
-- Tenant workspaces, legal teams, matter participants, and granular permissions
-- Matter intake, classification, ownership, status, and conflict-check metadata
-- Contract registry, version metadata, clauses, renewal dates, and obligations
-- Document references, review assignments, approval workflows, and deadlines
-- External counsel/vendor directory, budgets, invoices, and spend tracking
-- Calendar, risk/exception queues, reporting, and immutable audit history
+## Milestone 1 — Enterprise foundation
 
-## Engineering direction
-- React + TypeScript + Vite; Express + TypeScript; MongoDB/Mongoose
-- Strict matter-level authorization in addition to tenant-level RBAC
-- Metadata-first document handling with controlled storage integration boundaries
-- Versioned approvals, auditable edits, validated transitions, and indexed search
+- React, TypeScript, Vite and responsive legal-operations workspace shell
+- Express + TypeScript API with versioned routing and consistent errors
+- MongoDB/Mongoose connection configuration
+- Zod-based environment validation
+- Helmet, explicit CORS allow-list, bounded JSON parsing and disabled framework fingerprint
+- API health and error-contract tests
+- Dockerfiles, Compose environment and GitHub Actions validation
 
-## Milestone plan
-1. Monorepo foundation, CI, configuration, API conventions
-2. Identity, organizations, memberships, and RBAC
-3. Matter intake, matter registry, teams, and access controls
-4. Contract registry, document metadata, deadlines, and obligations
-5. Review/approval workflows, external counsel, budgets, and spend
-6. Reporting, retention controls, audit, and security hardening
+## Repository layout
 
-## Boundaries
-No legal advice, automated legal conclusions, privilege guarantees, or uncontrolled document hosting is provided. Access controls, retention, and jurisdiction-specific requirements need legal/security review.
+```
+apps/
+  api/       Express API, configuration and tests
+  web/       React/Vite application
+.github/
+  workflows/ci.yml
+docker-compose.yml
+```
+
+## Local development
+
+Requirements: Node.js 20.11+ and npm 10.2+.
+
+```bash
+cp .env.example .env
+npm install
+npm run dev
+```
+
+The web app runs at http://localhost:5173 and API health at http://localhost:4000/api/v1/health. Start MongoDB locally or run `docker compose up --build`.
+
+## Validation
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+## Security and product boundaries
+
+The dashboard currently uses illustrative sample data; it is not connected to real client matters or documents. This foundation does **not** implement authentication, organization membership, matter-level grants, ethical walls, privileged-document access, retention, immutable audit history, or legal advice. These are explicit later-milestone requirements and must be designed, tested, and reviewed before confidential legal data is introduced.
+
+Document handling is metadata-first: no public file upload or uncontrolled document hosting is included. No legal conclusion, conflict clearance, privilege guarantee, or jurisdiction-specific compliance claim is made.

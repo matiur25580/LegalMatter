@@ -1,0 +1,10 @@
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+COPY apps/api/package*.json ./apps/api/
+COPY apps/web/package*.json ./apps/web/
+RUN npm install
+COPY . .
+RUN npm run build -w @legalmatter/web
+EXPOSE 5173
+CMD ["npm", "run", "dev", "-w", "@legalmatter/web", "--", "--host", "0.0.0.0"]

@@ -1,0 +1,17 @@
+{
+  "name": "legalmatter",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["apps/api", "apps/web"],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w @legalmatter/api\" \"npm run dev -w @legalmatter/web\"",
+    "typecheck": "npm run typecheck -w @legalmatter/api && npm run typecheck -w @legalmatter/web",
+    "test": "npm run test -w @legalmatter/api",
+    "build": "npm run build -w @legalmatter/api && npm run build -w @legalmatter/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": { "node": ">=20.11.0", "npm": ">=10.2.0" }
+}
