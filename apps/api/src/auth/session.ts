@@ -3,7 +3,7 @@ import { env } from "../config/env.js";
 import { RefreshSession } from "../models/RefreshSession.js";
 import { User } from "../models/User.js";
 import { createRefreshToken, hashToken } from "./tokens.js";
-export async function issueRefreshSession(userId: string, familyId = randomUUID()) {
+export async function issueRefreshSession(userId: string, familyId: string = randomUUID()) {
   const token = createRefreshToken();
   const tokenHash = hashToken(token);
   await RefreshSession.create({ userId, tokenHash, familyId, expiresAt: new Date(Date.now() + env.REFRESH_TOKEN_TTL_DAYS * 86400000) });
