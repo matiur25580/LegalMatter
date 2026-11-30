@@ -8,5 +8,4 @@ const userSchema = new Schema<UserDocument>({
   passwordHash: { type: String, required: true, select: false },
   status: { type: String, enum: ["active", "disabled"], default: "active", required: true }
 }, { timestamps: true, versionKey: false });
-userSchema.index({ email: 1 }, { unique: true });
 export const User = mongoose.models.User as mongoose.Model<UserDocument> || mongoose.model<UserDocument>("User", userSchema);
