@@ -26,4 +26,14 @@ describe("organization role permissions", () => {
     expect(hasPermission("auditor", "matters:assign")).toBe(false);
   });
 
+
+  it("restricts ethical-wall administration and privileged document access", () => {
+    expect(hasPermission("owner", "matters:walls:manage")).toBe(true);
+    expect(hasPermission("legal_administrator", "matters:walls:manage")).toBe(true);
+    expect(hasPermission("matter_lead", "matters:walls:manage")).toBe(false);
+    expect(hasPermission("matter_lead", "matters:documents:manage")).toBe(true);
+    expect(hasPermission("counsel", "matters:documents:manage")).toBe(false);
+    expect(hasPermission("auditor", "matters:walls:manage")).toBe(false);
+  });
+
 });
