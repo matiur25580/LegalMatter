@@ -54,6 +54,6 @@ See [Milestone 3 matter registry and access controls](docs/milestone-3-matter-ac
 
 ## Critical legal-data boundary
 
-Organization RBAC is **not** matter authorization. Matter-level grants, default-deny matter visibility, ethical walls/conflict restrictions, privileged-document controls, access-decision audit history, retention and immutable audit history are not implemented in this milestone. Do not store or process confidential client/matter records until those controls are implemented and independently reviewed.
+Organization RBAC is **not** matter authorization. Milestone 3 adds default-deny matter grants, ethical walls and matter-access decision records. These controls still require independent security and legal review before confidential client records are used. Privileged-document controls, retention automation and legal/regulatory certification are not implemented.
 
 Member addition currently supports already-registered active users; invitation delivery, ownership transfer, SSO, MFA, password reset and legal/regulatory certification are out of scope. The UI contains no real client matter data, and the application does not provide legal advice or privilege guarantees.
