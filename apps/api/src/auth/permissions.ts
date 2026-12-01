@@ -1,13 +1,13 @@
 import type { OrganizationRole } from "../models/Membership.js";
 export const permissions = [
   "organization:read", "organization:manage", "members:read", "members:manage",
-  "workspace:read", "workspace:manage", "billing:read", "audit:read", "matters:list", "matters:create", "matters:assign"
+  "workspace:read", "workspace:manage", "billing:read", "audit:read", "matters:list", "matters:create", "matters:assign", "matters:walls:manage", "matters:documents:manage"
 ] as const;
 export type Permission = typeof permissions[number];
 const rolePermissions: Record<OrganizationRole, readonly Permission[]> = {
   owner: permissions,
-  legal_administrator: ["organization:read", "organization:manage", "members:read", "members:manage", "workspace:read", "workspace:manage", "audit:read", "matters:list", "matters:create", "matters:assign"],
-  matter_lead: ["organization:read", "members:read", "workspace:read", "workspace:manage", "audit:read", "matters:list", "matters:create", "matters:assign"],
+  legal_administrator: ["organization:read", "organization:manage", "members:read", "members:manage", "workspace:read", "workspace:manage", "audit:read", "matters:list", "matters:create", "matters:assign", "matters:walls:manage", "matters:documents:manage"],
+  matter_lead: ["organization:read", "members:read", "workspace:read", "workspace:manage", "audit:read", "matters:list", "matters:create", "matters:assign", "matters:documents:manage"],
   counsel: ["organization:read", "workspace:read", "matters:list"],
   paralegal: ["organization:read", "workspace:read", "matters:list"],
   contract_reviewer: ["organization:read", "workspace:read", "matters:list"],
