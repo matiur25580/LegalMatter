@@ -44,6 +44,17 @@ npm run build
 
 ## Critical legal-data boundary
 
-Organization RBAC is **not** matter authorization. Matter-level grants, default-deny matter visibility, ethical walls/conflict restrictions, privileged-document controls, access-decision audit history, retention and immutable audit history are not implemented in this milestone. Do not store or process confidential client/matter records until those controls are implemented and independently reviewed.
+Organization RBAC is **not** matter authorization. Milestone 3 adds matter-specific grants, default-deny matter visibility and append-only matter activity events. Ethical walls/conflict restrictions, privileged-document controls, denied-access audit logging, retention and independent security review remain outstanding. Do not store production client-confidential records until those controls are implemented and independently reviewed.
 
 Member addition currently supports already-registered active users; invitation delivery, ownership transfer, SSO, MFA, password reset and legal/regulatory certification are out of scope. The UI contains no real client matter data, and the application does not provide legal advice or privilege guarantees.
+
+## Milestone 3 — Matter registry & confidential access
+
+- Organization-unique matter registry with matter number, client display name, practice area, status and key dates.
+- Default-deny matter visibility: organization membership alone does not expose a matter.
+- Explicit user-to-matter grants with separate read, manage and audit-history permissions.
+- Matter managers can assign/revoke access only for active members of the same organization.
+- Append-only matter activity events record creation, view, update and access-grant changes.
+- React matter workspace displays assigned matters and provides scoped access administration.
+
+See [Milestone 3 documentation](docs/milestone-3-matter-registry-confidential-access.md). Ethical walls, privileged-document controls and denied-access audit logging remain outstanding; do not use production client-confidential data yet.

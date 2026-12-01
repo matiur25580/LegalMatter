@@ -14,4 +14,16 @@ describe("organization role permissions", () => {
     expect(hasPermission("auditor", "audit:read")).toBe(true);
     expect(hasPermission("auditor", "workspace:manage")).toBe(false);
   });
+
+  it("separates organization matter operations from matter-level authorization", () => {
+    expect(hasPermission("owner", "matters:create")).toBe(true);
+    expect(hasPermission("legal_administrator", "matters:assign")).toBe(true);
+    expect(hasPermission("matter_lead", "matters:assign")).toBe(true);
+    expect(hasPermission("counsel", "matters:list")).toBe(true);
+    expect(hasPermission("counsel", "matters:create")).toBe(false);
+    expect(hasPermission("paralegal", "matters:assign")).toBe(false);
+    expect(hasPermission("finance_analyst", "matters:create")).toBe(false);
+    expect(hasPermission("auditor", "matters:assign")).toBe(false);
+  });
+
 });

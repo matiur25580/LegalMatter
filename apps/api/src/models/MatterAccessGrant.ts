@@ -1,0 +1,6 @@
+import mongoose,{Schema} from "mongoose";
+export const MATTER_PERMISSIONS=["matter:read","matter:manage","matter:audit:read"] as const;
+export interface MatterAccessGrantDocument extends mongoose.Document {organizationId:mongoose.Types.ObjectId;matterId:mongoose.Types.ObjectId;userId:mongoose.Types.ObjectId;permissions:typeof MATTER_PERMISSIONS[number][];status:"active"|"revoked";grantedBy:mongoose.Types.ObjectId;revokedAt?:Date;}
+const schema=new Schema<MatterAccessGrantDocument>({organizationId:{type:Schema.Types.ObjectId,ref:"Organization",required:true},matterId:{type:Schema.Types.ObjectId,ref:"Matter",required:true},userId:{type:Schema.Types.ObjectId,ref:"User",required:true},permissions:{type:[String],enum:MATTER_PERMISSIONS,required:true},status:{type:String,enum:["active","revoked"],default:"active",required:true},grantedBy:{type:Schema.Types.ObjectId,ref:"User",required:true},revokedAt:Date},{timestamps:true,versionKey:false});
+schema.index({matterId:1,userId:1},{unique:true});schema.index({organizationId:1,userId:1,status:1});schema.index({matterId:1,status:1});
+export const MatterAccessGrant=mongoose.models.MatterAccessGrant as mongoose.Model<MatterAccessGrantDocument>||mongoose.model<MatterAccessGrantDocument>("MatterAccessGrant",schema);
