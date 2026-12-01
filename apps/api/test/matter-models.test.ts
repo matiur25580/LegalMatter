@@ -4,9 +4,9 @@ import {Matter} from "../src/models/Matter.js";
 import {MatterAccessGrant} from "../src/models/MatterAccessGrant.js";
 import {MatterAuditEvent} from "../src/models/MatterAuditEvent.js";
 describe("confidential matter domain models",()=>{
- it("rejects a target date earlier than the matter opening date",()=>{
+ it("rejects a target date earlier than the matter opening date",async()=>{
   const matter=new Matter({organizationId:new mongoose.Types.ObjectId(),matterNumber:"LM-1001",title:"Commercial dispute",clientName:"Example Client",type:"litigation",practiceArea:"Commercial",status:"active",openedAt:new Date("2026-05-10T00:00:00.000Z"),targetDate:new Date("2026-05-09T00:00:00.000Z"),createdBy:new mongoose.Types.ObjectId()});
-  expect(matter.validateSync()?.errors.targetDate).toBeDefined();
+  const error=await matter.validate().then(()=>undefined).catch(e=>e as mongoose.Error.ValidationError);\n  expect(error?.errors.targetDate).toBeDefined();
  });
  it("enforces organization-scoped unique matter numbers and one grant per user per matter",()=>{
   const matterIndexes=Matter.schema.indexes(),grantIndexes=MatterAccessGrant.schema.indexes();
