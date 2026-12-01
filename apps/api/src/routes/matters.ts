@@ -136,7 +136,7 @@ matterRouter.post("/:organizationId/matters/:matterId/grants", organizationScope
     let grant = await MatterGrant.findOne({ matterId: matter._id, userId: input.userId, organizationId: req.organization!.id });
     if (grant) {
       grant.permissions = [...new Set(input.permissions)];
-      grant.status = "active"; grant.grantedBy = new mongoose.Types.ObjectId(req.authUser!.id);
+      grant.status = "active";
       grant.expiresAt = input.expiresAt ? new Date(input.expiresAt) : null; grant.revokedAt = null;
       await grant.save();
     } else {
