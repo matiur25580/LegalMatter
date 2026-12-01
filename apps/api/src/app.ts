@@ -16,7 +16,7 @@ app.use(cookieParser());
 app.get("/api/v1/health", (_req, res) => res.status(200).json({ status: "ok", service: "legalmatter-api", timestamp: new Date().toISOString() }));
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/organizations", organizationRouter);
-app.use("/api/v1/matters", matterRouter);
+app.use("/api/v1/organizations", matterRouter);
 app.use("/api/v1", (_req, res) => res.status(404).json({ error: { code: "ROUTE_NOT_FOUND", message: "The requested API route was not found." } }));
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   if (err instanceof ZodError) { res.status(400).json({ error: { code: "VALIDATION_ERROR", message: "Request validation failed.", details: err.issues.map(i => ({ path: i.path.join("."), message: i.message })) } }); return; }
