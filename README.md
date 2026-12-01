@@ -42,6 +42,16 @@ npm test
 npm run build
 ```
 
+## Milestone 3 — Matter registry & confidentiality controls
+- Organization-scoped matter records with unique matter numbers, client, practice area, lifecycle status and confidentiality classification.
+- Matter-level access is default-deny: organization membership or organization administrator status does not grant matter visibility.
+- Explicit per-user read/manage grants with optional expiry, revocation and active-organization-member validation.
+- Ethical walls override otherwise valid grants; access decisions are recorded in an append-only audit collection.
+- Matter list/detail/update APIs, grant and ethical-wall administration, access audit endpoint, and React matter workspace.
+- Creator receives an explicit initial grant; no broad organization-role bypass is introduced.
+
+See [Milestone 3 matter registry and access controls](docs/milestone-3-matter-access.md).
+
 ## Critical legal-data boundary
 
 Organization RBAC is **not** matter authorization. Matter-level grants, default-deny matter visibility, ethical walls/conflict restrictions, privileged-document controls, access-decision audit history, retention and immutable audit history are not implemented in this milestone. Do not store or process confidential client/matter records until those controls are implemented and independently reviewed.
