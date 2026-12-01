@@ -44,7 +44,7 @@ npm run build
 
 ## Critical legal-data boundary
 
-Organization RBAC is **not** matter authorization. Milestone 3 adds matter-specific grants, default-deny matter visibility and append-only matter activity events. Ethical walls/conflict restrictions, privileged-document controls, denied-access audit logging, retention and independent security review remain outstanding. Do not store production client-confidential records until those controls are implemented and independently reviewed.
+Organization RBAC is **not** matter authorization. Milestone 3 adds matter-specific grants, default-deny matter visibility and append-only matter activity events. Ethical walls now override matter grants, and privileged/work-product document metadata has separate visibility permissions. File storage/delivery, malware scanning, DLP, retention automation and independent security review remain outstanding. Do not store production client-confidential records until those controls are implemented and independently reviewed.
 
 Member addition currently supports already-registered active users; invitation delivery, ownership transfer, SSO, MFA, password reset and legal/regulatory certification are out of scope. The UI contains no real client matter data, and the application does not provide legal advice or privilege guarantees.
 
@@ -58,3 +58,14 @@ Member addition currently supports already-registered active users; invitation d
 - React matter workspace displays assigned matters and provides scoped access administration.
 
 See [Milestone 3 documentation](docs/milestone-3-matter-registry-confidential-access.md). Ethical walls, privileged-document controls and denied-access audit logging remain outstanding; do not use production client-confidential data yet.
+
+## Milestone 4 — Ethical walls & privileged document metadata
+
+- Active matter-specific ethical walls override grants and block matter, audit and document access.
+- Only owner/legal-administrator users with matter-manager access can impose or release walls; the final matter manager is protected.
+- Wall actions and denied wall access are appended to matter audit history.
+- Versioned document metadata supports internal, confidential, privileged and work-product classification.
+- Separate matter grants control document read, document metadata management and privileged/work-product visibility.
+- Opaque storage references are validated; document metadata versions are immutable and checksummed by declared SHA-256.
+
+See [Milestone 4 documentation](docs/milestone-4-ethical-walls-privileged-documents.md). File bytes are not uploaded or downloaded; no secure object-storage connector, malware scanning, DLP or legal privilege guarantee is included.
