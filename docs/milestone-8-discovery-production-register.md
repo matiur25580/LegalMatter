@@ -1,4 +1,4 @@
-# Milestone 6 — Discovery Review & Production Register
+# Milestone 8 — Discovery Review & Production Register
 
 ## Outcome
 Track discovery evidence references and review decisions, then create controlled production batches. No file bytes are uploaded, redacted, copied or transmitted by this milestone.
