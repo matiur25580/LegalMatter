@@ -69,3 +69,24 @@ See [Milestone 3 documentation](docs/milestone-3-matter-registry-confidential-ac
 - Opaque storage references are validated; document metadata versions are immutable and checksummed by declared SHA-256.
 
 See [Milestone 4 documentation](docs/milestone-4-ethical-walls-privileged-documents.md). File bytes are not uploaded or downloaded; no secure object-storage connector, malware scanning, DLP or legal privilege guarantee is included.
+
+## Milestone 5 — Conflict intake & independent clearance
+
+- Tenant-scoped prospective client and adverse-party intake linked to a matter.
+- Exact normalized client-name candidate matching against the organization's existing matter register.
+- Immutable conflict check snapshots and append-only independent reviewer outcomes.
+- Initiator/reviewer separation of duties and matter audit events.
+
+See [Milestone 5 documentation](docs/milestone-5-conflict-intake-clearance.md). This is an internal register candidate search only; it is not an external database search or an automated legal conflict determination.
+
+## Milestone 6 — Matter docket, tasks & deadlines
+
+- Matter-scoped tasks and deadlines with due date/time, priority and optional active member assignment.
+- Paginated docket, validated lifecycle transitions and server-maintained completion timestamps.
+- Role and matter-grant authorization with ethical-wall enforcement and append-only audit events.
+
+See [Milestone 6 documentation](docs/milestone-6-matter-docket-deadlines.md). No court-calendar integration, jurisdiction-specific deadline calculation, notifications or filing confirmation is included.
+
+## Additional security boundary
+
+Conflict matching is limited to exact normalized client-name matches in the existing organization's matter register (up to 5,000 records); a missing match is not proof of no conflict. Docket dates and procedural obligations must be independently verified by qualified legal staff. Do not treat LegalMatter as a source of legal advice or a guarantee of privilege.
