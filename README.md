@@ -44,7 +44,7 @@ npm run build
 
 ## Critical legal-data boundary
 
-Organization RBAC is **not** matter authorization. Milestone 3 adds matter-specific grants, default-deny matter visibility and append-only matter activity events. Ethical walls now override matter grants, and privileged/work-product document metadata has separate visibility permissions. File storage/delivery, malware scanning, DLP, retention automation and independent security review remain outstanding. Do not store production client-confidential records until those controls are implemented and independently reviewed.
+Organization RBAC is **not** matter authorization. Milestone 3 adds matter-specific grants, default-deny matter visibility and append-only matter activity events. Ethical walls now override matter grants, and privileged/work-product document metadata has separate visibility permissions. File storage/delivery, malware scanning, DLP, automated preservation integrations, retention automation, secure production export and independent security review remain outstanding. Do not store production client-confidential records until those controls are implemented and independently reviewed.
 
 Member addition currently supports already-registered active users; invitation delivery, ownership transfer, SSO, MFA, password reset and legal/regulatory certification are out of scope. The UI contains no real client matter data, and the application does not provide legal advice or privilege guarantees.
 
@@ -90,3 +90,23 @@ See [Milestone 6 documentation](docs/milestone-6-matter-docket-deadlines.md). No
 ## Additional security boundary
 
 Conflict matching is limited to exact normalized client-name matches in the existing organization's matter register (up to 5,000 records); a missing match is not proof of no conflict. Docket dates and procedural obligations must be independently verified by qualified legal staff. Do not treat LegalMatter as a source of legal advice or a guarantee of privilege.
+
+## Milestone 7 — Legal hold & preservation register
+
+- Matter-scoped legal holds with unique references, rationale, preservation instructions, notice metadata and response due dates.
+- Custodians must be active organization members with an existing matter read grant and no active ethical wall.
+- Custodians record acknowledgement or exception with response notes and timestamps.
+- Owner/legal administrator can issue and release holds with documented reasons.
+- Append-only legal operations and matter audit events.
+
+See [Milestone 7 documentation](docs/milestone-7-legal-holds-preservation.md). Notices and instructions are metadata only; no external deletion, backup or retention system is automatically suspended.
+
+## Milestone 8 — Discovery review & production register
+
+- Evidence items reference an existing immutable matter document metadata version and capture source, custodian and collection reference.
+- Review states and privilege/redaction decisions are recorded with reviewer identity, timestamp and notes.
+- Production batches require all items to be approved and marked non-privileged or redacted; release revalidates eligibility and binds items to the batch.
+- Privileged/work-product visibility is checked through matter document grants.
+- Append-only legal operations audit events cover evidence and production decisions.
+
+See [Milestone 8 documentation](docs/milestone-8-discovery-production-register.md). No document bytes are uploaded, redacted, copied or exported.
