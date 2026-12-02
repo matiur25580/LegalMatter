@@ -36,4 +36,13 @@ describe("organization role permissions", () => {
     expect(hasPermission("auditor", "matters:walls:manage")).toBe(false);
   });
 
+  it("separates legal hold administration from discovery review and production", () => {
+    expect(hasPermission("owner", "matters:holds:manage")).toBe(true);
+    expect(hasPermission("legal_administrator", "matters:holds:manage")).toBe(true);
+    expect(hasPermission("matter_lead", "matters:holds:manage")).toBe(false);
+    expect(hasPermission("matter_lead", "matters:discovery:manage")).toBe(true);
+    expect(hasPermission("counsel", "matters:discovery:manage")).toBe(false);
+    expect(hasPermission("auditor", "matters:holds:manage")).toBe(false);
+  });
+
 });
