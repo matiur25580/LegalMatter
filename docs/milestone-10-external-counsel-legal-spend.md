@@ -8,7 +8,7 @@ Track matter-specific outside-counsel engagements, budgets and invoice decisions
 - Matter budgets keyed by fiscal year and currency; updating a budget records the acting user in the current budget record and appends a matter audit event.
 - Invoice ledger linked to an active counsel engagement. Invoice reference, date, service period, amount, currency and description are immutable after submission.
 - Invoice workflow: submitted → approved/rejected → paid. Each decision requires a note and records actor/time; rejected and paid are terminal.
-- Amounts are integer minor currency units. The API rejects fractional amounts and requires the invoice currency to match the selected engagement currency.
+- Amounts are integer hundredths for supported two-decimal currencies (AUD, BDT, CAD, CHF, CNY, EUR, GBP, HKD, INR, MYR, NZD, PKR, SAR, SGD, THB and USD). The API rejects unsupported currency codes and fractional amounts, and requires the invoice currency to match the selected engagement currency.
 - Spend summary groups totals by currency and status. Different currencies are never combined.
 - Finance analysts can manage spend with a matter read grant; auditors have read-only spend access. Ethical walls continue to override matter grants.
 
