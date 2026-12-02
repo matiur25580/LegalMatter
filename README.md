@@ -44,7 +44,7 @@ npm run build
 
 ## Critical legal-data boundary
 
-Organization RBAC is **not** matter authorization. Milestone 3 adds matter-specific grants, default-deny matter visibility and append-only matter activity events. Ethical walls now override matter grants, and privileged/work-product document metadata has separate visibility permissions. File storage/delivery, malware scanning, DLP, retention automation and independent security review remain outstanding. Do not store production client-confidential records until those controls are implemented and independently reviewed.
+Organization RBAC is **not** matter authorization. Milestone 3 adds matter-specific grants, default-deny matter visibility and append-only matter activity events. Ethical walls now override matter grants, and privileged/work-product document metadata has separate visibility permissions. File storage/delivery, malware scanning, DLP, automated preservation integrations, retention automation, secure production export and independent security review remain outstanding. Do not store production client-confidential records until those controls are implemented and independently reviewed.
 
 Member addition currently supports already-registered active users; invitation delivery, ownership transfer, SSO, MFA, password reset and legal/regulatory certification are out of scope. The UI contains no real client matter data, and the application does not provide legal advice or privilege guarantees.
 
@@ -69,3 +69,22 @@ See [Milestone 3 documentation](docs/milestone-3-matter-registry-confidential-ac
 - Opaque storage references are validated; document metadata versions are immutable and checksummed by declared SHA-256.
 
 See [Milestone 4 documentation](docs/milestone-4-ethical-walls-privileged-documents.md). File bytes are not uploaded or downloaded; no secure object-storage connector, malware scanning, DLP or legal privilege guarantee is included.
+
+## Milestone 5 — Legal hold & preservation register
+
+- Matter-scoped legal holds with unique hold references, preservation rationale/instructions, response due dates and custodian lists.
+- Custodians record acknowledgement or exception responses with notes and timestamps.
+- Authorized legal administrators issue and release holds with append-only audit events.
+- Hold notices and preservation instructions are metadata only; no external deletion/snapshot systems are automatically suspended.
+
+See docs/milestone-5-legal-holds-preservation.md.
+
+## Milestone 6 — Discovery review & production register
+
+- Evidence items reference an existing immutable matter document metadata version and record source, custodian and collection reference.
+- Review states and privilege/redaction decisions are recorded with reviewer identity, timestamp and notes.
+- Draft production batches require every item to be reviewed, approved and marked non-privileged or redacted.
+- Release records a controlled production register and binds the evidence items to the batch; it does not transmit files.
+- Append-only legal operations audit events cover holds, custodian responses, evidence review and production decisions.
+
+See docs/milestone-6-discovery-production-register.md.
