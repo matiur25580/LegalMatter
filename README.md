@@ -110,3 +110,22 @@ See [Milestone 7 documentation](docs/milestone-7-legal-holds-preservation.md). N
 - Append-only legal operations audit events cover evidence and production decisions.
 
 See [Milestone 8 documentation](docs/milestone-8-discovery-production-register.md). No document bytes are uploaded, redacted, copied or exported.
+
+
+## Milestone 9 — Contract registry & obligation tracking
+
+- Matter-scoped contract metadata with organization-unique contract numbers, counterparty/type/owner/currency and optional effective/expiry/renewal-notice dates.
+- Validated lifecycle: draft → in_review → approved → active → expired/terminated; only owners/legal administrators can approve.
+- Contract obligations linked to approved/active contracts, active organization-member owners, due dates and documented completion/waiver decisions.
+- Matter-grant checks, ethical-wall enforcement, role permissions, scoped indexes and append-only matter audit events.
+
+See [Milestone 9 documentation](docs/milestone-9-contract-registry-obligations.md). This is a metadata register only; it does not parse agreement files, interpret clauses, calculate legal notice periods, send reminders or execute signatures.
+
+## Milestone 10 — External counsel & legal spend register
+
+- Matter-scoped external counsel engagements and fiscal-year/currency budgets.
+- Invoice ledger with immutable financial details and a submitted → approved/rejected → paid decision lifecycle.
+- Finance analyst spend-management permissions and auditor read-only access, still bounded by matter grants and ethical walls.
+- Integer minor-unit amounts and spend summaries grouped by currency and invoice status; no cross-currency summation.
+
+See [Milestone 10 documentation](docs/milestone-10-external-counsel-legal-spend.md). The ledger does not upload/verify invoices, integrate with accounting systems, convert currencies or initiate payments. "Paid" is an operator-entered status, not bank confirmation.
