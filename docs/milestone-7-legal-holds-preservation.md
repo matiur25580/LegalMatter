@@ -1,4 +1,4 @@
-# Milestone 5 — Legal Hold & Preservation Register
+# Milestone 7 — Legal Hold & Preservation Register
 
 ## Outcome
 Provide a matter-scoped legal hold register with custodian acknowledgements and a controlled release record. This is a workflow and evidence register; it does not technically preserve data in connected systems.
