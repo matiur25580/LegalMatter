@@ -129,3 +129,44 @@ See [Milestone 9 documentation](docs/milestone-9-contract-registry-obligations.m
 - Integer minor-unit amounts and spend summaries grouped by currency and invoice status; no cross-currency summation.
 
 See [Milestone 10 documentation](docs/milestone-10-external-counsel-legal-spend.md). The ledger does not upload/verify invoices, integrate with accounting systems, convert currencies or initiate payments. "Paid" is an operator-entered status, not bank confirmation.
+
+
+---
+
+## Product brief and intended users
+LegalMatter is intended for law firms and in-house legal departments, matter managers, legal operations, counsel, conflicts reviewers, finance analysts and auditors. Its defining design principle is that organization membership is not equivalent to access to confidential matter content.
+
+## Enterprise capability map
+- Matter registry with default-deny matter-level grants.
+- Ethical walls that override grants, plus privileged/work-product metadata controls.
+- Conflict intake and independent clearance records.
+- Matter docket, task and deadline tracking with explicit legal-staff verification.
+- Legal hold, discovery review, production register and contract obligation workflows.
+- External counsel and currency-aware spend ledger with role separation.
+
+## Architecture and quality
+React/TypeScript/Vite, Express/TypeScript and MongoDB/Mongoose. Authorization must be checked at matter, document and audit-history boundaries, with ethical-wall checks taking precedence. Run `npm run typecheck`, `npm test` and `npm run build`; review CI independently.
+
+## Confidentiality and safety boundary
+Do not store real client-confidential material until secure document storage/delivery, malware scanning, DLP, retention, export, incident response and independent security review are complete. Opaque evidence references are not file storage. Dates and procedural obligations must be verified by qualified legal staff; this platform does not provide legal advice or guarantee privilege.
+
+## Illustrative dashboard gallery
+The 12 vertically arranged panels are **illustrative UI mockups** with fictional matters and financial figures. They do not show real client records or prove secure document delivery.
+
+![LegalMatter twelve illustrative dashboard screens](docs/assets/dashboard-gallery.svg)
+
+1. **Legal operations overview** — Matter workload, deadlines and review activity.
+2. **Matter portfolio register** — Practice areas, matter states and key dates.
+3. **Confidential access workspace** — Default-deny matter access and explicit grants.
+4. **Ethical wall administration** — Wall status, scope, decision rationale and denials.
+5. **Privileged document metadata** — Versioned document metadata and confidentiality labels.
+6. **Conflict intake and clearance** — Prospective client intake and independent reviewer outcome.
+7. **Docket and deadline board** — Tasks, due dates, assignments and matter history.
+8. **Legal hold register** — Custodians, acknowledgement and preservation responses.
+9. **Discovery review workspace** — Evidence review, privilege decisions and production readiness.
+10. **Contract obligation tracker** — Contract lifecycle, obligations and accountable owners.
+11. **External counsel and spend** — Counsel engagements, budgets and currency-aware spend.
+12. **Audit and access governance** — Ethical wall enforcement, matter grants and audit trail.
+
+## Roadmap and production readiness
+Existing milestone descriptions remain authoritative. Candidate future work includes secure object-storage integration, malware scanning, DLP, configurable retention, notification delivery, court-calendar integrations, observability, backup/restore drills and independent confidentiality/security review. These are not claimed as delivered. Use synthetic data only until institutional and legal controls are validated.
