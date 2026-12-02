@@ -1,3 +1,4 @@
+import {SUPPORTED_SPEND_CURRENCIES} from "../config/currency.js";
 import mongoose,{Schema} from "mongoose";
 export const SPEND_STATUSES=["submitted","approved","rejected","paid"] as const;
 export interface LegalSpendEntryDocument extends mongoose.Document {organizationId:mongoose.Types.ObjectId;matterId:mongoose.Types.ObjectId;counselId:mongoose.Types.ObjectId;invoiceReference:string;invoiceDate:Date;servicePeriodStart:Date;servicePeriodEnd:Date;amountMinor:number;currency:string;description:string;status:typeof SPEND_STATUSES[number];submittedBy:mongoose.Types.ObjectId;decidedBy?:mongoose.Types.ObjectId;decidedAt?:Date;decisionNote?:string;createdAt:Date;}
