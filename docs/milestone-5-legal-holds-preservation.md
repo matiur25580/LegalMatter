@@ -5,7 +5,7 @@ Provide a matter-scoped legal hold register with custodian acknowledgements and 
 
 ## Capabilities
 - Issue a uniquely numbered hold within an organization and matter, with title, reason, preservation instructions, optional notice reference and response due date.
-- Select active organization members as custodians. Duplicate custodians and non-members are rejected.
+- Select active organization members who already have an active matter read grant. Duplicate custodians, non-members, members without matter access and ethically walled members are rejected.
 - Custodians with matter read access record an acknowledgement or exception with a required response note and timestamp.
 - Authorized owner/legal administrator roles can release an active hold with a documented release reason.
 - Hold issuance, custodian responses and release are recorded in append-only legal-operations and matter audit events.
