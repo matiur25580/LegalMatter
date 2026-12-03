@@ -129,3 +129,13 @@ See [Milestone 9 documentation](docs/milestone-9-contract-registry-obligations.m
 - Integer minor-unit amounts and spend summaries grouped by currency and invoice status; no cross-currency summation.
 
 See [Milestone 10 documentation](docs/milestone-10-external-counsel-legal-spend.md). The ledger does not upload/verify invoices, integrate with accounting systems, convert currencies or initiate payments. "Paid" is an operator-entered status, not bank confirmation.
+
+
+## Milestone 11 — Contract renewal & expiry governance
+
+- Matter-scoped renewal review snapshots for active contracts with expiry dates and calculated notice deadlines.
+- Reasoned independent approval of renewal proposals or non-renewal decisions; review creators cannot decide their own submissions.
+- Conditional decision updates, unique expiry-cycle constraints and matter audit events.
+- Renewal proposal terms are recorded without silently amending the executed contract.
+
+See [Milestone 11 documentation](docs/milestone-11-contract-renewal-governance.md). The workflow does not amend or sign contracts, send counterparty notices, schedule reminders or provide legal advice.
