@@ -3,6 +3,7 @@ import {api} from "./lib/api";
 import LegalOperationsPanel from "./LegalOperationsPanel";
 import LegalOperationsWorkspace from "./LegalOperationsWorkspace";
 import ContractSpendWorkspace from "./ContractSpendWorkspace";
+import DeadlineFilingWorkspace from "./DeadlineFilingWorkspace";
 type Matter={_id:string;matterNumber:string;title:string;clientName:string;type:string;practiceArea:string;status:string;openedAt:string;targetDate?:string;summary?:string;createdBy:string;myPermissions:string[]};
 type Member={id:string;userId:string;email:string;displayName:string;role:string;status:string};
 type Audit={_id:string;action:string;occurredAt:string;actorUserId?:{displayName:string;email:string}};
