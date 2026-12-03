@@ -17,13 +17,24 @@ declare global {
 export async function authenticate(req: Request, res: Response, next: NextFunction) {
   const header = req.header("authorization");
   if (!header?.startsWith("Bearer ")) { res.status(401).json({ error: { code: "UNAUTHENTICATED", message: "Authentication is required." } }); return; }
+  let claims: ReturnType<typeof verifyAccessToken>;
   try {
-    const claims = verifyAccessToken(header.slice(7));
+    claims = verifyAccessToken(header.slice(7));
+  } catch {
+    res.status(401).json({ error: { code: "INVALID_SESSION", message: "Your session is invalid or expired." } });
+    return;
+  }
+  try {
     const user = await User.findById(claims.sub).select("_id email status").lean();
-    if (!user || user.status !== "active" || user.email !== claims.email) throw new Error("Inactive user");
+    if (!user || user.status !== "active" || user.email !== claims.email) {
+      res.status(401).json({ error: { code: "INVALID_SESSION", message: "Your session is invalid or expired." } });
+      return;
+    }
     req.authUser = { id: String(user._id), email: user.email };
     next();
-  } catch { res.status(401).json({ error: { code: "INVALID_SESSION", message: "Your session is invalid or expired." } }); }
+  } catch (error) {
+    next(error);
+  }
 }
 export async function resolveOrganization(req: Request, res: Response, next: NextFunction) {
   const organizationId = req.header("x-organization-id");
