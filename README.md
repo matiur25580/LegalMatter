@@ -142,6 +142,17 @@ See [Milestone 11 documentation](docs/milestone-11-contract-renewal-governance.m
 
 ---
 
+## Milestone 12 — Contract renewal notice oversight
+
+**Implemented on `main`** and documented in [`docs/milestone-12-portfolio-oversight.md`](docs/milestone-12-portfolio-oversight.md).
+
+- **Portfolio endpoint:** `GET /api/v1/matters/:matterId/renewal-oversight`
+- **Oversight:** Summarizes pending, renewal-approved and non-renewal-approved reviews, overdue notice deadlines, deadlines within 30 days and the oldest pending contract. Access remains subject to contract-read permission, matter access and ethical-wall checks.
+- **Workspace:** The contract and counsel workspace presents renewal-decision backlog and upcoming or overdue notice dates.
+- **Governance boundary:** An approved renewal remains an internal decision record. The dashboard does not amend executed contracts, send counterparty notices, schedule reminders or provide legal advice.
+
+The overview is derived from persisted tenant- or matter-scoped workflow records; it is an operational visibility feature, not an autonomous decision engine.
+
 ## Milestone 13 — Matter deadline change control & filing readiness
 
 - Independent, rationale-backed deadline change requests with immutable source snapshots and approved-only active-date changes.
@@ -185,6 +196,10 @@ The 12 vertically arranged panels are **illustrative UI mockups** with fictional
 10. **Contract obligation tracker** — Contract lifecycle, obligations and accountable owners.
 11. **External counsel and spend** — Counsel engagements, budgets and currency-aware spend.
 12. **Audit and access governance** — Ethical wall enforcement, matter grants and audit trail.
+
+### M12 renewal notice dashboard
+
+![LegalMatter M12 renewal notice oversight dashboard](docs/assets/dashboard-gallery-m12.svg)
 
 ## Roadmap and production readiness
 Existing milestone descriptions remain authoritative. Candidate future work includes secure object-storage integration, malware scanning, DLP, configurable retention, notification delivery, court-calendar integrations, observability, backup/restore drills and independent confidentiality/security review. These are not claimed as delivered. Use synthetic data only until institutional and legal controls are validated.
