@@ -142,6 +142,25 @@ See [Milestone 11 documentation](docs/milestone-11-contract-renewal-governance.m
 
 ---
 
+## Milestone 12 — Contract renewal notice oversight
+
+**Implemented on `main`** and documented in [`docs/milestone-12-portfolio-oversight.md`](docs/milestone-12-portfolio-oversight.md).
+
+- **Portfolio endpoint:** `GET /api/v1/matters/:matterId/renewal-oversight`
+- **Oversight:** Summarizes pending, renewal-approved and non-renewal-approved reviews, overdue notice deadlines, deadlines within 30 days and the oldest pending contract. Access remains subject to contract-read permission, matter access and ethical-wall checks.
+- **Workspace:** The contract and counsel workspace presents renewal-decision backlog and upcoming or overdue notice dates.
+- **Governance boundary:** An approved renewal remains an internal decision record. The dashboard does not amend executed contracts, send counterparty notices, schedule reminders or provide legal advice.
+
+The overview is derived from persisted tenant- or matter-scoped workflow records; it is an operational visibility feature, not an autonomous decision engine.
+
+## Milestone 13 — Matter deadline change control & filing readiness
+
+- Independent, rationale-backed deadline change requests with immutable source snapshots and approved-only active-date changes.
+- Versioned filing-readiness checklists with mandatory-item gating, assigned owners, review notes and append-only audit events.
+- Matter grant, role permission and ethical-wall enforcement across the new workflows.
+
+See [Milestone 13 implementation](docs/milestone-13-deadline-change-filing-readiness-implementation.md). This is an internal governance register only; no jurisdictional deadline engine, legal advice, court filing or filing-sufficiency guarantee is provided.
+
 ## Product brief and intended users
 LegalMatter is intended for law firms and in-house legal departments, matter managers, legal operations, counsel, conflicts reviewers, finance analysts and auditors. Its defining design principle is that organization membership is not equivalent to access to confidential matter content.
 
@@ -152,6 +171,7 @@ LegalMatter is intended for law firms and in-house legal departments, matter man
 - Matter docket, task and deadline tracking with explicit legal-staff verification.
 - Legal hold, discovery review, production register and contract obligation workflows.
 - External counsel and currency-aware spend ledger with role separation.
+- Deadline change governance and filing-readiness checklist review.
 
 ## Architecture and quality
 React/TypeScript/Vite, Express/TypeScript and MongoDB/Mongoose. Authorization must be checked at matter, document and audit-history boundaries, with ethical-wall checks taking precedence. Run `npm run typecheck`, `npm test` and `npm run build`; review CI independently.
@@ -176,6 +196,10 @@ The 12 vertically arranged panels are **illustrative UI mockups** with fictional
 10. **Contract obligation tracker** — Contract lifecycle, obligations and accountable owners.
 11. **External counsel and spend** — Counsel engagements, budgets and currency-aware spend.
 12. **Audit and access governance** — Ethical wall enforcement, matter grants and audit trail.
+
+### M12 renewal notice dashboard
+
+![LegalMatter M12 renewal notice oversight dashboard](docs/assets/dashboard-gallery-m12.svg)
 
 ## Roadmap and production readiness
 Existing milestone descriptions remain authoritative. Candidate future work includes secure object-storage integration, malware scanning, DLP, configurable retention, notification delivery, court-calendar integrations, observability, backup/restore drills and independent confidentiality/security review. These are not claimed as delivered. Use synthetic data only until institutional and legal controls are validated.
