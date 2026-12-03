@@ -26,7 +26,7 @@ const schema=new Schema<DeadlineChangeRequestDocument>({
 schema.index({organizationId:1,matterId:1,sourceDeadlineId:1,status:1,createdAt:-1});
 schema.index({organizationId:1,matterId:1,status:1,createdAt:-1});
 schema.pre("validate",function(){
- if(this.proposedDueAt<=this.originalDueAt)this.invalidate("proposedDueAt","A proposed deadline change must move the date later than the source deadline.");
+ if(this.proposedDueAt.getTime()===this.originalDueAt.getTime())this.invalidate("proposedDueAt","A proposed deadline change must differ from the currently active source deadline.");
  if(this.status!=="pending_review"&&(!this.reviewedBy||!this.decidedAt||!this.decisionNote))this.invalidate("decisionNote","A final decision requires a reviewer, timestamp and rationale.");
 });
 schema.pre("save",function(){if(!this.isNew&&this.isModified(["organizationId","matterId","sourceDeadlineId","sourceDeadlineTitle","originalDueAt","jurisdiction","triggeringEvent","sourceReference","responsibleAttorneyUserId","evidenceReferences","createdBy"]))throw new Error("Deadline change source snapshots are immutable");});
