@@ -142,6 +142,17 @@ See [Milestone 11 documentation](docs/milestone-11-contract-renewal-governance.m
 
 ---
 
+## Milestone 12 — Contract renewal notice oversight
+
+**Implemented on `main`** and documented in [`docs/milestone-12-portfolio-oversight.md`](docs/milestone-12-portfolio-oversight.md).
+
+- **Portfolio endpoint:** `GET /api/v1/matters/:matterId/renewal-oversight`
+- **Oversight:** Summarizes pending, renewal-approved and non-renewal-approved reviews, overdue notice deadlines, deadlines within 30 days and the oldest pending contract. Access remains subject to contract-read permission, matter access and ethical-wall checks.
+- **Workspace:** The contract and counsel workspace presents renewal-decision backlog and upcoming or overdue notice dates.
+- **Governance boundary:** An approved renewal remains an internal decision record. The dashboard does not amend executed contracts, send counterparty notices, schedule reminders or provide legal advice.
+
+The overview is derived from persisted tenant- or matter-scoped workflow records; it is an operational visibility feature, not an autonomous decision engine.
+
 ## Product brief and intended users
 LegalMatter is intended for law firms and in-house legal departments, matter managers, legal operations, counsel, conflicts reviewers, finance analysts and auditors. Its defining design principle is that organization membership is not equivalent to access to confidential matter content.
 
@@ -175,7 +186,7 @@ The 12 vertically arranged panels are **illustrative UI mockups** with fictional
 9. **Discovery review workspace** — Evidence review, privilege decisions and production readiness.
 10. **Contract obligation tracker** — Contract lifecycle, obligations and accountable owners.
 11. **External counsel and spend** — Counsel engagements, budgets and currency-aware spend.
-12. **Audit and access governance** — Ethical wall enforcement, matter grants and audit trail.
+12. **M12 contract renewal notice oversight** — Pending renewal reviews, overdue notices and upcoming 30-day deadlines.
 
 ## Roadmap and production readiness
 Existing milestone descriptions remain authoritative. Candidate future work includes secure object-storage integration, malware scanning, DLP, configurable retention, notification delivery, court-calendar integrations, observability, backup/restore drills and independent confidentiality/security review. These are not claimed as delivered. Use synthetic data only until institutional and legal controls are validated.
