@@ -89,7 +89,7 @@ deadlineFilingRouter.patch("/:matterId/filing-readiness/:checklistId/items/:item
  if(input.ownerUserId){const active=await Membership.exists({organizationId:req.organization!.id,userId:input.ownerUserId,status:"active"});const grant=await MatterAccessGrant.exists({organizationId:req.organization!.id,matterId,userId:input.ownerUserId,status:"active",permissions:"matter:read"});if(!active||!grant)return missing(res);}
  const current=await FilingReadinessChecklist.findOne({_id:checklistId,organizationId:req.organization!.id,matterId});if(!current)return missing(res);
  const item=current.items.find(i=>String(i._id)===itemId);if(!item)return missing(res);
- const items=current.items.map(i=>String(i._id)===itemId?{...i.toObject(),status:input.status,reviewNotes:input.reviewNotes??i.reviewNotes,ownerUserId:input.ownerUserId===undefined?i.ownerUserId:(input.ownerUserId?new mongoose.Types.ObjectId(input.ownerUserId):undefined),updatedAt:new Date()}:i.toObject());
+ const items=current.items.map(i=>String(i._id)===itemId?{...i,status:input.status,reviewNotes:input.reviewNotes??i.reviewNotes,ownerUserId:input.ownerUserId===undefined?i.ownerUserId:(input.ownerUserId?new mongoose.Types.ObjectId(input.ownerUserId):undefined),updatedAt:new Date()}:{...i});
  const status=filingReadinessStatus(items);
  const checklist=await FilingReadinessChecklist.findOneAndUpdate({_id:checklistId,organizationId:req.organization!.id,matterId,revision:input.revision},{$set:{items,status,updatedBy:req.authUser!.id},$inc:{revision:1}},{new:true,runValidators:true});
  if(!checklist)return res.status(409).json({error:{code:"CHECKLIST_REVISION_CONFLICT",message:"The checklist changed during this update. Refresh and retry."}});
