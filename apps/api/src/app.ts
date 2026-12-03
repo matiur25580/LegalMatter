@@ -10,6 +10,7 @@ import { matterRouter } from "./routes/matters.js";
 import { legalOperationsRouter } from "./routes/legalOperations.js";
 import { preservationDiscoveryRouter } from "./routes/preservation-discovery.js";
 import { contractSpendRouter } from "./routes/contracts-spend.js";
+import { deadlineFilingRouter } from "./routes/deadline-filing.js";
 export const app = express();
 app.disable("x-powered-by");
 app.use(helmet());
@@ -23,6 +24,7 @@ app.use("/api/v1/matters", matterRouter);
 app.use("/api/v1/matters", legalOperationsRouter);
 app.use("/api/v1/matters", preservationDiscoveryRouter);
 app.use("/api/v1/matters", contractSpendRouter);
+app.use("/api/v1/matters", deadlineFilingRouter);
 app.use("/api/v1", (_req, res) => res.status(404).json({ error: { code: "ROUTE_NOT_FOUND", message: "The requested API route was not found." } }));
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   if (err instanceof ZodError) { res.status(400).json({ error: { code: "VALIDATION_ERROR", message: "Request validation failed.", details: err.issues.map(i => ({ path: i.path.join("."), message: i.message })) } }); return; }
