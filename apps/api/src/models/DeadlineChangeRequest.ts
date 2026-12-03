@@ -24,6 +24,7 @@ const schema=new Schema<DeadlineChangeRequestDocument>({
  revision:{type:Number,default:1,min:1}
 },{timestamps:true,versionKey:false});
 schema.index({organizationId:1,matterId:1,sourceDeadlineId:1,status:1,createdAt:-1});
+schema.index({organizationId:1,matterId:1,sourceDeadlineId:1},{unique:true,partialFilterExpression:{status:"pending_review"}});
 schema.index({organizationId:1,matterId:1,status:1,createdAt:-1});
 schema.pre("validate",function(){
  if(this.proposedDueAt.getTime()===this.originalDueAt.getTime())this.invalidate("proposedDueAt","A proposed deadline change must differ from the currently active source deadline.");
