@@ -142,6 +142,14 @@ See [Milestone 11 documentation](docs/milestone-11-contract-renewal-governance.m
 
 ---
 
+## Milestone 13 — Matter deadline change control & filing readiness
+
+- Independent, rationale-backed deadline change requests with immutable source snapshots and approved-only active-date changes.
+- Versioned filing-readiness checklists with mandatory-item gating, assigned owners, review notes and append-only audit events.
+- Matter grant, role permission and ethical-wall enforcement across the new workflows.
+
+See [Milestone 13 implementation](docs/milestone-13-deadline-change-filing-readiness-implementation.md). This is an internal governance register only; no jurisdictional deadline engine, legal advice, court filing or filing-sufficiency guarantee is provided.
+
 ## Product brief and intended users
 LegalMatter is intended for law firms and in-house legal departments, matter managers, legal operations, counsel, conflicts reviewers, finance analysts and auditors. Its defining design principle is that organization membership is not equivalent to access to confidential matter content.
 
@@ -152,6 +160,7 @@ LegalMatter is intended for law firms and in-house legal departments, matter man
 - Matter docket, task and deadline tracking with explicit legal-staff verification.
 - Legal hold, discovery review, production register and contract obligation workflows.
 - External counsel and currency-aware spend ledger with role separation.
+- Deadline change governance and filing-readiness checklist review.
 
 ## Architecture and quality
 React/TypeScript/Vite, Express/TypeScript and MongoDB/Mongoose. Authorization must be checked at matter, document and audit-history boundaries, with ethical-wall checks taking precedence. Run `npm run typecheck`, `npm test` and `npm run build`; review CI independently.
